@@ -11,7 +11,7 @@ CREATE TABLE users (
     business_id    BIGINT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
     name           TEXT NOT NULL,
     email          TEXT NOT NULL,
-    password_hash  TEXT NOT NULL,       -- simpan hasil password_hash(), jangan kata sandi asli
+    password_hash  TEXT NOT NULL,       -- simpan hasil bcrypt, jangan kata sandi asli
     role           TEXT NOT NULL DEFAULT 'pemilik' CHECK (role IN ('pemilik', 'staf')),
     created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
     UNIQUE (id, business_id)
@@ -95,16 +95,37 @@ CREATE TABLE recommendations (
     UNIQUE (business_id, month, rule_code, message)
 );
 
+CREATE TABLE login_attempts (      -- membatasi percobaan login yang gagal
+    id            BIGSERIAL PRIMARY KEY,
+    email         TEXT NOT NULL,
+    attempted_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE INDEX idx_incomes_date ON incomes (business_id, occurred_on);
 CREATE INDEX idx_expenses_date ON expenses (business_id, occurred_on);
+CREATE INDEX idx_login_attempts ON login_attempts (lower(email), attempted_at);
 
-CREATE VIEW v_arus_kas AS
+-- Supabase membuka tabel di schema public lewat API publik (anon key).
+-- Aplikasi ini tidak memakai API itu, jadi RLS dinyalakan tanpa policy: API publik tidak bisa
+-- membaca apa pun, sedangkan aplikasi (login sebagai pemilik tabel) tetap bisa.
+ALTER TABLE businesses      ENABLE ROW LEVEL SECURITY;
+ALTER TABLE users           ENABLE ROW LEVEL SECURITY;
+ALTER TABLE accounts        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE categories      ENABLE ROW LEVEL SECURITY;
+ALTER TABLE incomes         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE expenses        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE budgets         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE recommendations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE login_attempts  ENABLE ROW LEVEL SECURITY;
+
+-- security_invoker: view ikut aturan RLS tabel di bawahnya (butuh PostgreSQL 15+)
+CREATE VIEW v_arus_kas WITH (security_invoker = true) AS
 SELECT business_id, account_id, category_id, occurred_on, amount AS masuk, 0::bigint AS keluar FROM incomes
 UNION ALL
 SELECT business_id, account_id, category_id, occurred_on, 0::bigint, amount FROM expenses;
 
 -- Laba rugi bulanan (modal dan prive tidak dihitung sebagai laba atau beban)
-CREATE VIEW v_laba_rugi AS
+CREATE VIEW v_laba_rugi WITH (security_invoker = true) AS
 SELECT k.business_id,
        date_trunc('month', k.occurred_on)::date AS bulan,
        COALESCE(SUM(k.masuk)  FILTER (WHERE c.grp = 'penjualan'), 0)       AS penjualan,
@@ -115,7 +136,7 @@ SELECT k.business_id,
 FROM v_arus_kas k JOIN categories c ON c.id = k.category_id
 GROUP BY k.business_id, 2;
 
-CREATE VIEW v_saldo_akun AS
+CREATE VIEW v_saldo_akun WITH (security_invoker = true) AS
 SELECT a.id AS account_id, a.business_id, a.name,
        a.initial_balance + COALESCE(SUM(k.masuk - k.keluar), 0) AS saldo
 FROM accounts a LEFT JOIN v_arus_kas k ON k.account_id = a.id

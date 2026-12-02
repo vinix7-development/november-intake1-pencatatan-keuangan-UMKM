@@ -1,0 +1,71 @@
+:root{--accent:#2563eb;--bg:#f5f7fe}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 system-ui,"Segoe UI",sans-serif;background:var(--bg);color:#1d2230}
+main{padding:24px;width:100%;min-width:0}
+h2{font-size:22px;margin-bottom:16px}h3{font-size:16px;margin-bottom:10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border:1px solid #e3e6ee;border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+.grid>.card{margin:0}
+.k{color:#667085;font-size:13px}.v{font-size:24px;font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #edf0f5;white-space:nowrap}th{color:#667085;font-weight:600}
+form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:#475467}
+input,select{font:inherit;padding:8px 10px;border:1px solid #cfd4df;border-radius:8px;background:#fff;width:100%}
+.btn{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn.alt{background:#eef0f5;color:#1d2230}.btn.sm{padding:4px 10px;font-size:13px}
+.tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600}
+.g{background:#dcfae6;color:#085d3a}.y{background:#fef0c7;color:#7a4504}.r{background:#fee4e2;color:#912018}.n{background:#eef0f5;color:#344054}
+.bar{height:10px;background:#eef0f5;border-radius:99px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--accent)}
+.bar i.y{background:#f79009}.bar i.r{background:#d92d20}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;right:16px;bottom:16px;background:#1d2230;color:#fff;padding:10px 16px;border-radius:8px;display:none;max-width:90vw}
+.note{font-size:12px;color:#667085;margin-top:18px}
+.donut-wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut>div{width:116px;height:116px;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px}
+.legend{list-style:none;flex:1;min-width:180px}.legend li{display:flex;gap:8px;align-items:center;padding:4px 0}.legend i{width:10px;height:10px;border-radius:3px}.legend b{margin-left:auto}
+.cols{display:flex;gap:18px;align-items:flex-end;height:240px;padding-top:10px}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:#667085}
+.col>div{display:flex;gap:4px;align-items:flex-end;flex:1;width:100%;justify-content:center}.col i{width:32%;max-width:34px;border-radius:5px 5px 0 0;background:var(--accent)}.col i.y{background:#f79009}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-bottom:16px}.split>.card{margin:0}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+
+/* aplikasi keuangan: navigasi atas, kartu saldo besar, lembut */
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 4vw;background:#fff;border-bottom:1px solid #e6eaf5}
+header h1{font-size:18px;color:#1d4ed8}
+#nav{display:flex;gap:6px;overflow-x:auto;background:#eef2fc;padding:5px;border-radius:99px;max-width:100%}
+#nav button{border:0;background:none;font:inherit;padding:8px 16px;border-radius:99px;cursor:pointer;white-space:nowrap;color:#475467}
+#nav button.on{background:#1d4ed8;color:#fff}
+main{padding:28px 4vw}.card{border:0;border-radius:22px;box-shadow:0 6px 24px #1d4ed812;padding:22px}
+.btn,input,select{border-radius:99px!important}
+.hero{background:linear-gradient(120deg,#1d4ed8,#4f46e5);color:#fff;border-radius:28px;padding:30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.hero .big{font-size:42px;font-weight:800}
+.pill{background:#ffffff1f;border-radius:18px;padding:14px 22px}
+.wallets{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}.wallets .card{margin:0;border-top:5px solid var(--accent)}
+.feed{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eef0f5}.in{color:#067647;font-weight:700}.out{color:#b42318;font-weight:700}
+svg.area{width:100%;height:230px}
+
+header h1{max-width:560px;line-height:1.3}.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.menu{padding:14px 4vw 0;display:flex}main{padding-top:18px}
+.profit{background:#067647;color:#fff}.profit.loss{background:#b42318}
+.rec{border-left:4px solid;padding:8px 12px;margin-bottom:10px;border-radius:0}.rec.r{border-color:#d92d20;background:#fef3f2;color:#7a271a}.rec.y{border-color:#f79009;background:#fffaeb;color:#7a4504}.rec.g{border-color:#12b76a;background:#ecfdf3;color:#085d3a}.rec.n{border-color:#98a2b3;background:#f2f4f7}
+.hero{display:block;text-align:center;border-radius:0;padding:70px 6vw;margin:0}.hero h2{font-size:clamp(26px,4vw,44px);line-height:1.2}.hero p{max-width:620px;margin:0 auto 18px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:28px 6vw}.feat .card{margin:0}.feat .ic{font-size:30px}
+.steps{text-align:center}footer{text-align:center;padding:24px;color:#667085;font-size:13px}
+.auth{min-height:100vh;display:grid;place-items:center;padding:16px}.auth .card{width:min(420px,100%)}
+form.stack{grid-template-columns:1fr;margin:10px 0}.link{color:var(--accent);cursor:pointer;text-decoration:underline}
+
+/* tambahan untuk versi Next.js */
+a{color:inherit}
+.hero a.btn,.acts a.btn{text-decoration:none;display:inline-block}
+#nav a{padding:8px 16px;border-radius:99px;white-space:nowrap;color:#475467;text-decoration:none}
+#nav a.on{background:#1d4ed8;color:#fff}
+.flash{padding:10px 14px;border-radius:14px;margin-bottom:14px;font-size:14px}
+.flash.ok{background:#ecfdf3;color:#085d3a}.flash.err{background:#fef3f2;color:#912018}
+.inline{display:inline}.inline button{margin-left:6px}
+.btn.danger{background:#fee4e2;color:#912018}
+form.row-form{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+form.row-form label{min-width:160px}
+textarea{font:inherit}

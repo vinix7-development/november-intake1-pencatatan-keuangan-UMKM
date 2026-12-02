@@ -1,0 +1,33 @@
+# Jalankan: docker compose up --build   lalu buka http://localhost:3000
+# Reset database (hapus semua data): docker compose down -v
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: umkm
+    volumes:
+      # semua file .sql di folder db/ dijalankan berurutan saat database pertama kali dibuat
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"   # 5433 di laptop, supaya tidak bentrok dengan PostgreSQL lain
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d umkm"]
+      interval: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/umkm
+      SESSION_SECRET: rahasia-lokal-khusus-docker-jangan-dipakai-di-produksi
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
